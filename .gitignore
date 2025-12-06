@@ -1,0 +1,14 @@
+# Dependencias (Nunca se suben, pesan demasiado)
+node_modules/
+
+# Archivos de sistema operativo (Basura de Mac o Windows)
+.DS_Store
+Thumbs.db
+
+# Archivos de entorno (Claves secretas, contraseñas)
+.env
+
+# Carpetas de compilación (si usas React/Vue/Angular)
+dist/
+build/
+vendor/

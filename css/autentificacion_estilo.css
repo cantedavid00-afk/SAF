@@ -1,0 +1,282 @@
+:root {
+    --primary: #7b1fa2;
+    --secondary: #d81b60;
+    --accent: #ff9800;
+    --light: #f5f5f5;
+    --dark: #212121;
+    --bg-color: #f8f9fa;
+    --card-bg: white;
+    --border-color: #ddd;
+    --btn-primary: #7b1fa2;
+    --btn-secondary: #e3f2fd;
+    --text-color: #333;
+    --link-color: #1976d2;
+    --success: #4caf50;
+    --danger: #f44336;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.biometric-container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    padding: 30px;
+    text-align: center;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo i {
+    font-size: 24px;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.method-buttons {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.method-btn {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.method-btn:hover {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+}
+
+.method-btn i {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.method-btn.fingerprint {
+    background: #e3f2fd;
+    border-color: #bbdefb;
+    color: #1976d2;
+}
+
+.method-btn.qr {
+    background: #e8f5e9;
+    border-color: #c8e6c9;
+    color: #388e3c;
+}
+
+.scan-container {
+    display: none;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.scan-icon {
+    font-size: 80px;
+    color: #7b1fa2;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.scan-text {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.scan-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #666;
+    font-size: 14px;
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-top: 2px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.back-btn {
+    width: 100%;
+    padding: 12px;
+    background: #f5f5f5;
+    color: var(--text-color);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.back-btn:hover {
+    background: #eee;
+}
+
+.error {
+    color: var(--danger);
+    background: #ffebee;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Estilo para mostrar datos del usuario */
+.user-info-display {
+    display: none; /* Oculto por defecto */
+    background: #e8f5e9; /* Color de fondo claro */
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: left;
+    border: 1px solid #c8e6c9;
+}
+
+.user-info-display h2 {
+    color: #2e7d32; /* Verde oscuro */
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.user-info-display p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.user-info-display strong {
+    color: #1b5e20; /* Verde más oscuro para el texto resaltado */
+}
+
+.access-message {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--success);
+    margin: 15px 0;
+}
+
+.user-photo-placeholder { /* Estilo para el placeholder de la foto */
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover; /* Ajusta la imagen al contenedor */
+    margin: 0 auto 15px; /* Centrado y espacio inferior */
+    display: block; /* Asegura que se comporte como bloque */
+    border: 2px solid var(--primary);
+    background-color: #e0e0e0; /* Fondo gris claro */
+    display: flex; /* Flexbox para centrar el ícono */
+    align-items: center; /* Centrar verticalmente */
+    justify-content: center; /* Centrar horizontalmente */
+    color: #9e9e9e; /* Color del ícono */
+    font-size: 40px; /* Tamaño del ícono */
+}
+
+@media (max-width: 480px) {
+    .biometric-container {
+        padding: 20px;
+    }
+
+    .method-btn {
+        padding: 15px;
+    }
+
+    .scan-icon {
+        font-size: 60px;
+    }
+
+    .scan-text {
+        font-size: 18px;
+    }
+
+    .back-btn {
+        font-size: 14px;
+    }
+}
+
+/* Estilos específicos para la cámara QR - Añadidos */
+.qr-scanner-container {
+    display: none; /* Inicialmente oculto, se muestra con JS */
+    text-align: center;
+    padding: 30px 20px;
+}
+#qr-video {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+}
+.btn-stop {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
